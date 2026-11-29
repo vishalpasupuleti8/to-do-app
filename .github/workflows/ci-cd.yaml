@@ -41,7 +41,7 @@ jobs:
   # JOB 2: BACKEND CI
   backend-ci:
     name: Backend CI
-    runs-on: todo-app-runner
+    runs-on: ubuntu-latest
 
     steps:
       - name: Checkout Code
@@ -62,7 +62,7 @@ jobs:
   # JOB 3: BUILD AND PUSH TO DOCKER HUB
   docker-build-push:
     name: Build and Push Docker Images
-    runs-on: todo-app-runner
+    runs-on: ubuntu-latest
 
     needs:
       - frontend-ci
@@ -103,7 +103,7 @@ jobs:
   # JOB 4: DEPLOY TO GKE
   deploy-to-gke:
     name: Deploy Application to GKE
-    runs-on: todo-app-runner
+    runs-on: ubuntu-latest
     needs:
       - docker-build-push
 
