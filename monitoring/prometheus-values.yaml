@@ -2,6 +2,10 @@
 grafana:
   enabled: false
 
+# Disable managed control-plane integrations
+coreDns:
+  enabled: false
+
 nodeExporter:
   enabled: false
 
