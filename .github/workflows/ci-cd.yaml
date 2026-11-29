@@ -18,6 +18,7 @@ jobs:
   # JOB 1: FRONTEND CI
   frontend-ci:
     name: Frontend CI
+    runs-on: todo-app-runner
     runs-on: ubuntu-latest
 
     steps:
