@@ -71,6 +71,10 @@ prometheus:
 
 alertmanager:
   enabled: true
+  alertmanagerSpec:
+    configSecret: alertmanager-config
+    secrets:
+      - alertmanager-slack-webhook
 
 prometheusOperator:
   enabled: true
