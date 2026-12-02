@@ -1,3 +1,4 @@
+
 global:
   resolve_timeout: 5m
 
@@ -14,25 +15,16 @@ route:
     - matchers:
         - severity="critical"
       receiver: slack-notifications
-      continue: false
 
     - matchers:
         - severity="warning"
       receiver: slack-notifications
-      continue: false
 
 receivers:
   - name: slack-notifications
     slack_configs:
       - api_url_file: /etc/alertmanager/secrets/alertmanager-slack-webhook/url
-        channel: "Vishal pasupuleti"
+        channel: 'Vishal pasupuleti'
         send_resolved: true
         title: '{{ .CommonLabels.alertname }}'
-        text: >-
-          {{ range .Alerts }}
-          *Status:* {{ .Status }}
-          *Severity:* {{ .Labels.severity }}
-          *Namespace:* {{ .Labels.namespace }}
-          *Pod:* {{ .Labels.pod }}
-          *Description:* {{ .Annotations.description }}
-          {{ end }}
+        text: '{{ range .Alerts }}{{ .Annotations.description }}{{ end }}'
