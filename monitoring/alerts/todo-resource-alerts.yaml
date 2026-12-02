@@ -1,0 +1,64 @@
+
+apiVersion: monitoring.coreos.com/v1
+kind: PrometheusRule
+metadata:
+  name: todo-resource-alerts
+  namespace: monitoring
+  labels:
+    release: monitoring
+spec:
+  groups:
+    - name: todo-resource-alerts
+      interval: 30s
+      rules:
+        - alert: TodoCPUUsageHigh
+          expr: |
+            (
+              sum by (namespace, pod) (
+                rate(container_cpu_usage_seconds_total{
+                  namespace="todo-app",
+                  container!="",
+                  image!=""
+                }[5m])
+              )
+              /
+              sum by (namespace, pod) (
+                kube_pod_container_resource_limits{
+                  namespace="todo-app",
+                  resource="cpu",
+                  unit="core"
+                }
+              )
+            ) > 0.8
+          for: 5m
+          labels:
+            severity: warning
+          annotations:
+            summary: "High CPU usage in Todo application"
+            description: "Pod {{ $labels.pod }} CPU usage is above 80% of its configured CPU limit for 5 minutes."
+
+        - alert: TodoMemoryUsageHigh
+          expr: |
+            (
+              sum by (namespace, pod) (
+                container_memory_working_set_bytes{
+                  namespace="todo-app",
+                  container!="",
+                  image!=""
+                }
+              )
+              /
+              sum by (namespace, pod) (
+                kube_pod_container_resource_limits{
+                  namespace="todo-app",
+                  resource="memory",
+                  unit="byte"
+                }
+              )
+            ) > 0.8
+          for: 5m
+          labels:
+            severity: warning
+          annotations:
+            summary: "High memory usage in Todo application"
+            description: "Pod {{ $labels.pod }} memory usage is above 80% of its configured memory limit for 5 minutes."
