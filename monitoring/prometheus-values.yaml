@@ -33,6 +33,28 @@ defaultRules:
 prometheus:
   enabled: true
   prometheusSpec:
+        additionalScrapeConfigs:
+      - job_name: kubernetes-cadvisor-direct
+        scheme: https
+        metrics_path: /metrics/cadvisor
+        scrape_interval: 30s
+
+        kubernetes_sd_configs:
+          - role: node
+
+        bearer_token_file: /var/run/secrets/kubernetes.io/serviceaccount/token
+
+        tls_config:
+          ca_file: /var/run/secrets/kubernetes.io/serviceaccount/ca.crt
+          insecure_skip_verify: true
+
+        relabel_configs:
+          - action: labelmap
+            regex: __meta_kubernetes_node_label_(.+)
+
+          - source_labels:
+              - __meta_kubernetes_node_name
+            target_label: node
     retention: 15d
     scrapeInterval: 30s
     evaluationInterval: 30s
